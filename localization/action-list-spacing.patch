@@ -1,0 +1,11 @@
+diff --git a/CrewChiefV4/UserInterface/MainWindow.cs b/CrewChiefV4/UserInterface/MainWindow.cs
+--- a/CrewChiefV4/UserInterface/MainWindow.cs
++++ b/CrewChiefV4/UserInterface/MainWindow.cs
+@@ -1213,3 +1213,6 @@
+             InitializeComponent();
+-
++
++            // 用中文字体的原生行高，为密集的操作名称留出上下间距。
++            this.buttonActionSelect.Font = new System.Drawing.Font("Microsoft YaHei UI", 10.5f);
++
+             DarkModeForms.DarkModeCS.IsDarkModeCSEnabled = UserSettings.GetUserSettings().getBoolean("enable_dark_mode");

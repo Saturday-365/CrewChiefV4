@@ -1,10 +1,10 @@
 # Crew Chief V4 简体中文版
 
-这是 Crew Chief 的非官方 Windows 桌面界面汉化版。基于 Britton IT Ltd 发布的 **4.19.6.0**，保留原版主程序、游戏插件及作者署名。简体中文覆盖主窗口、控制器绑定、进站与油耗设置、观察员、拉力领航员、VR 及设置帮助。
+这是 Crew Chief 的非官方 Windows 桌面界面汉化版，基于 Britton IT Ltd 发布的 **4.19.6.0**。简体中文覆盖主窗口、控制器绑定、进站与油耗设置、观察员、拉力领航员、VR 及设置帮助。
 
 ## 下载与运行
 
-1. 从[中文发行页](https://github.com/Saturday-365/CrewChiefV4/releases/tag/v4.19.6.0-zh.1)下载 `CrewChiefV4-4.19.6.0-zh-CN.zip`。
+1. 从[中文发行页](https://github.com/Saturday-365/CrewChiefV4/releases/tag/v4.19.6.0-zh.2)下载 `CrewChiefV4-4.19.6.0-zh-CN.zip`。
 2. 右键选择「全部解压」，在解压目录内双击 `CrewChiefV4.exe`。正常启动后，窗口标题会显示「当前配置」。
 3. 首次使用时，按主窗口提示下载语音包。选好游戏、播报设备和语音识别模式后，点击「启动 Crew Chief」。已有原版配置和语音包时，程序会沿用上游的用户目录。
 
@@ -14,7 +14,7 @@
 
 ## 构建 Windows 发行包
 
-在仓库根目录使用 PowerShell 运行：
+在安装了 Git 的 Windows 上，从仓库根目录使用 PowerShell 运行：
 
 ```powershell
 .\Build-Chinese.ps1
@@ -26,7 +26,9 @@
 .\Build-Chinese.ps1 -InstallerPath 'D:\Downloads\CrewChiefV4-4.19.6.0.msi'
 ```
 
-构建只向解包目录添加语言资源、许可和说明，并将包内的默认界面语言设为简体中文。游戏过滤条件、设置类别、控制器动作标识及语音指令保持上游定义。官方程序更新后，建议使用与新版本匹配的汉化包。
+构建会取出官方 4.19.6.0 标签对应的 C# 源码，应用[操作列表字体补丁](localization/action-list-spacing.patch)，再用固定版本的微软 C# 编译器和 .NET Framework 4.8 引用程序集重建主程序。主窗口的「已绑定的操作」列表使用 10.5 磅微软雅黑 UI，由 Windows 按字体计算行高。此修改包含在完整构建包中，单独复制语言文件只能更新文字。
+
+构建脚本从官方 MSI 复用嵌入资源、游戏插件和运行库，将默认界面语言设为简体中文。首次构建需要联网，下载的源码与编译工具会缓存在 `build-zh`。
 
 ## 原作者与版本来源
 

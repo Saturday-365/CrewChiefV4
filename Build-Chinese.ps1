@@ -28,6 +28,7 @@ $argsMsi = "/a `"$InstallerPath`" /qn TARGETDIR=`"$stage`""
 $msi = Start-Process msiexec.exe -ArgumentList $argsMsi -Wait -PassThru -WindowStyle Hidden
 if ($msi.ExitCode -ne 0) { throw "MSI extraction failed ($($msi.ExitCode))." }
 $app = Join-Path $stage 'Britton IT Ltd\CrewChiefV4'
+& (Join-Path $PSScriptRoot 'localization\Build-Interface.ps1') -App $app -Stage $stage -Cache $out
 $locale = Join-Path $app 'ui_text\zh-CN.txt'
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'localization\zh-CN.txt') -Destination $locale
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LICENSE-CrewChief.txt') -Destination $app
