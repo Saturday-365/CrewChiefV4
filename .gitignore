@@ -201,3 +201,6 @@ ModelManifest.xml
 
 # SQL journal temp files
 .vs/
+
+# 简体中文发行包与本地验证缓存
+/build-zh/
